@@ -1,33 +1,49 @@
-Ohjelman tarkoitus
-
-Tämä Qt Widgets -sovellus laskee matkustamisen hiilijalanjäljen valittuun Euroopan kaupunkiin.
+Tämä Qt-sovellus laskee matkustamisen hiilijalanjäljen valittuun Euroopan kaupunkiin.
 
 Käyttäjä valitsee kaupungin pudotusvalikosta, jonka jälkeen ohjelma laskee:
 
-lentomatkan pituuden
-junamatkan pituuden
-yhden matkustajan lentopäästöt
-yhden matkustajan junapäästöt
-koko Suomen väestön lentopäästöt
-koko Suomen väestön junapäästöt
+    lentomatkan pituuden
+    junamatkan pituuden
+    yhden matkustajan lentopäästöt
+    yhden matkustajan junapäästöt
+    koko Suomen väestön lentopäästöt
+    koko Suomen väestön junapäästöt
 
-Tulokset näytetään käyttöliittymässä painamalla "Laske" -painiketta.
+## Luokkakaavio
 
-Käytetyt luokat
+```mermaid
+classDiagram
 
-Sovelluksessa käytetään seuraavia luokkia:
+class MainWindow {
+    -Ui::MainWindow* ui
+    -QVector<Kaupunki> kaupungit
+    -Paastolaskuri laskuri
+    +MainWindow(QWidget* parent)
+    +~MainWindow()
+    +on_pushButton_clicked()
+}
 
-MainWindow
+class Kaupunki {
+    -QString nimi
+    -double lentoKm
+    -double junaKm
+    +Kaupunki(QString n, double lento, double juna)
+    +getNimi() QString
+    +getLentoKm() double
+    +getJunaKm() double
+}
 
-Vastaa käyttöliittymästä sekä käyttäjän syötteiden käsittelystä.
+class Paastolaskuri {
+    -double lentoKerroin
+    -double junaKerroin
+    -long long vakiluku
+    +Paastolaskuri()
+    +laskeLentoPaasto(double km) double
+    +laskeJunaPaasto(double km) double
+    +laskeKokoSuomiLento(double km) double
+    +laskeKokoSuomiJuna(double km) double
+}
 
-Kaupunki
-
-Sisältää kaupungin tiedot:
-
-nimi
-lentomatkan pituus
-junamatkan pituus
-Paastolaskuri
-
-Laskee hiilidioksidipäästöt annetuista etäisyyksistä.
+MainWindow *-- "0..*" Kaupunki
+MainWindow *-- "1" Paastolaskuri
+```
