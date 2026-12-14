@@ -47,3 +47,7 @@ class Paastolaskuri {
 MainWindow *-- "0..*" Kaupunki
 MainWindow *-- "1" Paastolaskuri
 ```
+
+## Kuvakaappaus ohjelmasta
+
+![Oslo-tulos](oslo.png)
